@@ -6,5 +6,3 @@ graduation= 2023-12-19
 gpa= 4.0
 section="education"
 +++
-
-*Highlighted Coursework*: Internet and Web Systems, Software Foundations (Coq).
