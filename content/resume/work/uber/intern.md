@@ -7,4 +7,4 @@ end= 2021-08-15
 section="work"
 +++
 
-Member of [Uber's Marketplace Matching Inference](https://www.uber.com/us/en/marketplace/matching/) team. Designed, developed, and documented an internal tool to query live algorithm settings for more accurate matching simulations. Later, built a full-stack application to bulk create switchback simulations for improved A/B testing and reduced outages.
+Member of the Marketplace Matching Inference team. Built internal tooling and full-stack simulation workflows to improve experimentation and A/B testing for rider-driver matching algorithms.

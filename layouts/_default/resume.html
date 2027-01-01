@@ -1,95 +1,76 @@
 {{ define "main" }}
-    <main class="posts">
-        <h1>{{ .Title }}</h1>
+<main class="posts resume">
+    <header class="resume-heading">
+        <h1>{{ .Site.Title }}</h1>
+        <p class="resume-contact">New York, NY · <a href="mailto:jeffrey.xiao1@gmail.com">jeffrey.xiao1@gmail.com</a> · <a href="https://github.com/jxiao">GitHub</a> · <a href="https://www.linkedin.com/in/jeffrey-xiao/">LinkedIn</a> · <a href="{{ .Site.BaseURL }}">jeffreyxiao.com</a></p>
+        <div class="content">{{ .Content }}</div>
+    </header>
 
-        {{ if .Content }}
-            <div class="content">{{ .Content }}</div>
-        {{ end }}
-
-        <div class="section">
-            <h2>Education 🏫</h2>
-            <hr>
-            {{range sort (where .Site.Pages "Params.section" "education") "Params.graduation" "desc"}}
-                <div class="entry">
-                    <div></div>
-                    <h4 class="entry-title">{{.Params.Institution}}</h4> - 
-                        {{.Params.Degree}} {{if .Params.field }} in {{.Params.field}} {{end}} {{if .Params.Minor}}, Minor in {{.Params.Minor}} {{end}}
-                        / {{time.Format "Jan 2006" (time.AsTime .Params.graduation)}}
-                    <div class="entry-content">
-                        {{.Content}}
-                    </div>
-                </div>
-            {{end}}
-        </div>
-
-        <div class="section">
-            <h2>Skills 🖥️</h2>
-            <hr>
-            {{range (where .Site.Pages "Params.section" "skills")}}
-                <div class="entry">
-                    <h4 class="entry-title">General: </h4>{{delimit (.Params.general) ", "}}<br>
-                    <h4 class="entry-title">Web: </h4>{{delimit (.Params.web) ", "}}<br>
-                    <h4 class="entry-title">Databases: </h4>{{delimit (.Params.databases) ", "}}<br>
-                </div>
-            {{end}}
-        </div>
-
-    
-
-        <div class="section">
-            <h2>Work Experience 💼</h2>
-            <hr>
-
-            <!-- Group and sort work experience by recency (groups) -->
-            {{ $pageGroups :=  (where .Site.Pages "Params.section" "work").GroupByParam "company" }}
-            {{ $sortedGroups := slice }}
-            {{ range $key, $group := $pageGroups }}
-                {{ $mostRecentDate := time.AsTime "2000-01-01" }}
-                {{ range $group.Pages }}
-                    {{if .Params.end}}
-                        {{$curr := (time.AsTime .Params.End)}}
-                        {{ $mostRecentDate = cond (ge $mostRecentDate $curr) $mostRecentDate $curr }}
-                    {{else}}
-                        {{$curr := time.Now}}
-                        {{ $mostRecentDate = cond (ge $mostRecentDate $curr) $mostRecentDate $curr }}
-                    {{end}}
-                {{ end }}
-                {{ $sortedGroups = $sortedGroups | append (dict "Group" $group "MostRecentDate" $mostRecentDate) }}
+    <section class="section">
+        <h2>Work Experience</h2>
+        <hr>
+        {{ $work := where .RegularPagesRecursive "Params.section" "work" }}
+        {{ $groups := slice }}
+        {{ range $work.GroupByParam "company" }}
+            {{ $latest := time.AsTime "2000-01-01" }}
+            {{ range .Pages }}
+                {{ $end := time.Now }}
+                {{ with .Params.end }}{{ $end = time.AsTime . }}{{ end }}
+                {{ if gt $end $latest }}{{ $latest = $end }}{{ end }}
             {{ end }}
+            {{ $groups = $groups | append (dict "Roles" (sort .Pages "Params.start" "desc") "Latest" $latest) }}
+        {{ end }}
+        {{ range sort $groups "Latest" "desc" }}
+        {{ $first := index .Roles 0 }}
+        <article class="resume-company">
+            <h3 class="resume-company-name">{{ $first.Params.company }} <span class="resume-location">— {{ $first.Params.location }}</span></h3>
+            <ol class="resume-timeline">
+                {{ range .Roles }}
+                <li class="resume-role">
+                    <h4>{{ .Params.title }}</h4>
+                    <p class="resume-date">{{ time.Format "Jan 2006" .Params.start }} – {{ with .Params.end }}{{ time.Format "Jan 2006" . }}{{ else }}Present{{ end }}</p>
+                    <div class="resume-entry-content">{{ .Content }}</div>
+                </li>
+                {{ end }}
+            </ol>
+        </article>
+        {{ end }}
+    </section>
 
-            {{range sort $sortedGroups "MostRecentDate" "desc"}}
-                <div class="entry">
-                    {{$first := index .Group.Pages 0}}
-                    {{$numSubentries := len .Group.Pages}}
-                    <h3 class="entry-title">{{$first.Params.company}}</h3> - {{$first.Params.location}}
-                    <ul>
-                        {{range $i, $x := .Group.Pages}}
-                        <span class="node-span"></span>
-                            <div class="subentry {{if lt $i (sub $numSubentries 1)}} pipe {{end}}">
-                                <div class="subentry-title">{{.Params.title}}</div>
-                                <div class="subentry-subtitle">{{time.Format "Jan 2006" (time.AsTime .Params.start)}} - {{if .Params.end}} {{time.Format "Jan 2006" (time.AsTime .Params.end)}} {{else}} Present {{end}}</div>
-                                <div class="subentry-content">{{.Content}}</div>
-                            </div>
-                        {{end}}
-                    </ul>
-                </div>
-            {{end}}
+    <section class="section">
+        <h2>Personal Projects</h2>
+        <hr>
+        <article class="resume-entry">
+            <h3><a href="{{ "projects/companion/" | relURL }}">Companion</a> — Personal AI assistant</h3>
+            <p>Building a private personal assistant with persistent web chat, a direct messaging trial, reviewed scheduling, and scoped context sharing. TypeScript, Next.js, PostgreSQL.</p>
+        </article>
+    </section>
 
-            <!-- VERSION WITHOUT SIDE PIPES -->
-            <!-- {{range sort $sortedGroups "MostRecentDate" "desc"}}
-                <div class="entry">
-                    {{$first := index .Group.Pages 0}}
-                    {{$numSubentries := len .Group.Pages}}
-                    <h3 class="entry-title">{{$first.Params.company}}</h3> - {{$first.Params.location}}
-                    {{range $i, $x := .Group.Pages}}
-                        <div class="subentry">
-                            <div class="subentry-title">{{.Params.title}}</div>
-                            <div class="subentry-subtitle">{{time.Format "Jan 2006" (time.AsTime .Params.start)}} - {{if .Params.end}} {{time.Format "Jan 2006" (time.AsTime .Params.end)}} {{else}} Present {{end}}</div>
-                            <div class="subentry-content">{{.Content}}</div>
-                        </div>
-                    {{end}}
-                </div>
-            {{end}} -->
-        </div>
-    </main>
+    <section class="section">
+        <h2>Education</h2>
+        <hr>
+        {{ range sort (where .RegularPagesRecursive "Params.section" "education") "Params.graduation" "desc" }}
+        {{ if eq .Params.institution "University of Pennsylvania" }}
+        <article class="resume-entry">
+            <div class="resume-entry-header">
+                <h3>{{ .Params.institution }} — {{ .Params.degree }}, {{ .Params.field }}</h3>
+                <span class="resume-date">{{ time.Format "Jan 2006" .Params.graduation }}</span>
+            </div>
+            {{ with .Content }}<div class="resume-entry-content">{{ . }}</div>{{ end }}
+        </article>
+        {{ end }}
+        {{ end }}
+    </section>
+
+    <section class="section">
+        <h2>Technical skills</h2>
+        <hr>
+        {{ range where .RegularPagesRecursive "Params.section" "skills" }}
+        <p><strong>Languages:</strong> {{ delimit .Params.general ", " }}<br>
+        <strong>Web:</strong> {{ delimit .Params.web ", " }}<br>
+        <strong>Data:</strong> {{ delimit .Params.databases ", " }}<br>
+        <strong>Systems & AI:</strong> {{ delimit .Params.systems ", " }}</p>
+        {{ end }}
+    </section>
+</main>
 {{ end }}

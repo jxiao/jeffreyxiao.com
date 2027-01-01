@@ -1,4 +1,4 @@
-baseURL      = '/'
+baseURL      = 'https://jeffreyxiao.com/'
 languageCode = 'en-us'
 title        = 'Jeffrey Xiao'
 theme        = "hello-friend-ng"
@@ -14,8 +14,7 @@ enableEmoji     = true
   dateformNum     = "2006-01-02"
   dateformNumTime = "2006-01-02 15:04"
 
-  # Subtitle for home
-  # homeSubtitle = "A simple and beautiful blog"
+  homeSubtitle = "Software engineer · AI agents & distributed systems"
 
   # Set disableReadOtherPosts to true in order to hide the links to other posts.
   disableReadOtherPosts = false
@@ -29,17 +28,18 @@ enableEmoji     = true
   enableGlobalLanguageMenu = false
 
   # Metadata mostly used in document's head
-  description = "Jeffrey Xiao's Personal Page"
-  keywords = "homepage, bucketlist, blog, bio"
-  images = [""]
+  description = "Jeffrey Xiao — software engineer in New York City working on AI agents, distributed systems, and useful products."
+  keywords = "Jeffrey Xiao, software engineer, AI agents, distributed systems, infrastructure security, New York City"
+  images = ["/images/headshot.jpeg"]
+  customCSS = ["/css/resume.css"]
 
   # Prefix of link to the git commit detail page. GitInfo must be enabled.
   #
-  gitUrl = "https://github.com/jxiao/Personal-Website/commit/"
+  gitUrl = "https://github.com/jxiao/jeffreyxiao.com/commit/"
 
   [params.portrait]  
     path = "/images/headshot.jpeg"
-    alt = "headshot"
+    alt = "Jeffrey Xiao"
 
   [[params.social]]
     name = "email"
@@ -59,7 +59,7 @@ enableEmoji     = true
 
   [[params.social]]
     name = "case"
-    url = "/resume"
+    url = "/resume/"
 
   [params.footer]
     trademark = "{year}"
@@ -77,7 +77,6 @@ enableEmoji     = true
 [languages]
   [languages.en]
     title = "Jeffrey Xiao"
-    keywords = "jeffrey, xiao"
     copyright = 'Jeffrey Xiao'
 
     [languages.en.params.logo]
@@ -90,22 +89,33 @@ enableEmoji     = true
       # Append the current url pathname to logoText 
       logoCursorPathname = false
 
-    headshot = "/images/headshot.jpg"
 
-  # And you can even create generic menu
-  [[menu.main]]
-    identifier = "blog"
-    name       = "Blog"
-    url        = "/blogs"
   [[menu.main]]
     identifier = "about"
-    name       = "About"
-    url        = "/about"
+    name = "About"
+    url = "/about/"
+    weight = 10
+
   [[menu.main]]
-    identifier = "advent"
-    name       = "AoC"
-    url        = "/advent-of-code"
+    identifier = "projects"
+    name = "Projects"
+    url = "/projects/"
+    weight = 20
+
   [[menu.main]]
-    identifier = "bucketlist"
-    name       = "Bucket List"
-    url        = "/bucketlist"
+    identifier = "blog"
+    name = "Blog"
+    url = "/blogs/"
+    weight = 30
+
+  [[menu.main]]
+    identifier = "resume"
+    name = "Résumé"
+    url = "/resume/"
+    weight = 40
+
+  [[menu.main]]
+    identifier = "more"
+    name = "More"
+    url = "/more/"
+    weight = 50
