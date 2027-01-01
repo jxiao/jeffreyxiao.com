@@ -30,8 +30,17 @@ assert home.xpath("//link[@rel='canonical']/@href") == ["https://jeffreyxiao.com
 assert home.xpath("//meta[@property='og:image']/@content") == [
     "https://jeffreyxiao.com/images/headshot.jpeg"]
 headings = documents["resume"].xpath("//main[contains(@class,'resume')]//h2/text()")
-assert headings == ["Experience", "Selected project", "Education", "Technical skills"]
+assert headings == ["Work Experience", "Selected project", "Education", "Technical skills"]
 resume = documents["resume"]
+companies = resume.xpath("//article[@class='resume-company']")
+assert len(companies) == 6
+assert "Scale AI" in companies[0].xpath("./h3")[0].text_content()
+assert "MongoDB" in companies[1].xpath("./h3")[0].text_content()
+assert companies[0].xpath(".//li[@class='resume-role']//ul") == []
+assert companies[1].xpath(".//li[@class='resume-role']/h4/text()") == [
+    "Software Engineer III", "Software Engineer II",
+    "Software Engineering Intern", "Software Engineering Intern"]
+assert len(resume.xpath("//li[@class='resume-role']")) == 10
 text = resume.text_content()
 for phrase in ("Scale AI", "MongoDB", "Companion", "University of Pennsylvania", "Technical skills"):
     assert phrase in text, phrase

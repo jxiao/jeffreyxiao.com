@@ -1,16 +1,16 @@
 +++
 company = "MongoDB"
 location = "New York, NY"
-title = "Software Engineer II → III"
-start = 2024-01-29
+title = "Software Engineer III"
+# Promotion month is known; first day is a sorting placeholder.
+start = 2025-08-01
 end = 2026-07-22
 skills = ["Java", "React"]
 section = "work"
-featured = true
 +++
 
 Atlas Clusters Security Team
 
-- Developed data exfiltration prevention capabilities using eBPF.
-- Built Atlas Resource Policies to support cloud security and governance.
-- Improved cluster scaling performance and contributed to access transparency for managed database infrastructure.
+- Architected and led development of Atlas' network-level data exfiltration prevention system, using eBPF-based traffic interception, sidecar enforcement, and per-connection observability.
+- Introduced Atlas Resource Policies, enabling organization-wide security and compliance controls.
+- Mentored and onboarded engineers and contributed to internal AI adoption initiatives.
