@@ -30,7 +30,7 @@ assert home.xpath("//link[@rel='canonical']/@href") == ["https://jeffreyxiao.com
 assert home.xpath("//meta[@property='og:image']/@content") == [
     "https://jeffreyxiao.com/images/headshot.jpeg"]
 headings = documents["resume"].xpath("//main[contains(@class,'resume')]//h2/text()")
-assert headings == ["Work Experience", "Selected project", "Education", "Technical skills"]
+assert headings == ["Work Experience", "Personal Projects", "Education", "Technical skills"]
 resume = documents["resume"]
 companies = resume.xpath("//article[@class='resume-company']")
 assert len(companies) == 6

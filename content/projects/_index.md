@@ -1,6 +1,6 @@
 +++
 title = "Projects"
-description = "Selected software projects by Jeffrey Xiao."
+description = "Personal software projects by Jeffrey Xiao."
 layout = "projects"
 +++
 
